@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightWorld</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+
+  /* hero section */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    overflow: hidden;
+    display: flex;
+  }
+  .hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 768px)
+{
+  .hero {
+    height: 40vh;
+  }
+}
+@media (max-width: 576px)
+{
+  .hero {
+    height: 35vh;
+  }
+}
+    /* about us */
+.about-split {
+padding: 80px 40px;
+background: #000;
+color: #fff;
+}
+
+.about-container {
+max-width: 1200px;
+margin: auto;
+display: flex;
+align-items: center;
+gap: 80px;
+margin-top: 20px;
+}
+
+.about-left {
+flex: 1;
+}
+
+.about-left h2 {
+color: #ffc107 !important;
+font-size: 36px;
+margin-bottom: 20px;
+}
+
+.about-left p {
+line-height: 1.7;
+margin-bottom: 15px;
+opacity: 0.9;
+font-size: 18px;
+}
+
+.about-left ul li {
+font-size: 16px;
+margin-bottom: 10px;
+color: #ddd;
+}
+
+.about-right {
+flex: 1;
+text-align: center;
+}
+
+.about-right img {
+width: 100%;
+max-width: 450px;
+border-radius: 20px;
+transition: transform 0.4s ease;
+height: 350px;
+}
+
+.about-right img:hover {
+ transform: scale(1.03);
+}
+
+@media (max-width: 768px) {
+.about-container {
+ flex-direction: column;
+ text-align: center;
+}
+}
+
+/* brands section */
+.brands-section {
+  background: #0f0f0f; 
+  padding: 80px 80px;
+}
+
+.brands-section h2 {
+  color: #ffc107;
+}
+
+.brand-logo {
+  max-width: 120px;
+  width: 100%;
+  opacity: 0.7;
+  transition: 0.3s ease;
+  filter: grayscale(100%);
+}
+
+.brand-logo:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* feedback section */
+.feedback-section {
+  background: #000;
+  padding: 50px 20px;
+}
+
+.feedback-box {
+  background: #111;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255,193,7,0.15);
+  color: #ddd;
+  max-width: 600px;
+  width: 100%;    
+  margin: 0 auto;  
+  padding: 30px 20px;
+}
+
+.feedback-header h2 {
+  color: #ffc107;
+  margin-bottom: 10px;
+}
+
+.feedback-header p {
+  font-size: 14px;
+  color: #fff;
+  margin-bottom: 30px;
+}
+
+.feedback-box label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.feedback-box .form-control {
+  background: #0d0d0d;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 10px;
+}
+
+.feedback-box .form-control:focus {
+  border-color: #ffc107;
+  box-shadow: 0 0 8px rgba(255,193,7,0.4);
+}
+
+.radio-group label {
+  margin-right: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.radio-group input {
+  margin-right: 6px;
+}
+
+/* Responsive adjustments for feedback form */
+@media (max-width: 768px) {
+  .feedback-box {
+    padding: 20px 15px;
+  }
+  .radio-group label {
+    margin-right: 10px;
+    display: block;
+    margin-bottom: 5px;
+  }
+}
+
+@media (max-width: 576px) {
+  .feedback-box {
+    padding: 15px 10px;
+  }
+  .feedback-header h2 {
+    font-size: 24px;
+  }
+  .feedback-header p {
+    font-size: 12px;
+  }
+}
+
+/* Submit button */
+.feedback-btn {
+  background: #ffc107;
+  color: #000;
+  border: none;
+  padding: 12px 35px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.feedback-btn:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 10px rgba(255,193,7,0.7),
+    0 0 20px rgba(255,193,7,0.4);
+}
+
+</style>
+<body>
+   <div class="container-fluid"></div>
+   <div id="header"></div> 
+
+    <!-- hero section -->
+      <section class="hero">
+        <img src="images/about us.png" alt="" class="hero-img">
+      </section>
+
+   <!-- about us-->
+    <section class="about-split">
+        <div class="about-container">
+
+    <!-- left text -->
+    <div class="about-left">
+        <h2>About BrightWorld</h2>
+        <p>BrightWorld is a modern LED lighting brand focused on delivering
+        innovative, energy-efficient, and stylish lighting solutions.
+        We believe the right lighting transforms spaces and enhances
+        everyday living.</p>
+        <p>
+        From decorative and spot lights to commercial and outdoor lighting,
+        BrightWorld offers high-quality LED products designed for durability,
+        performance, and elegance.
+        </p>
+        <p>
+            Our commitment to quality and customer satisfaction makes
+        BrightWorld a trusted lighting partner.
+        </p>
+    </div> 
+
+      <!-- right image-->
+       <div class="about-right">
+        <img src="images/image 1.jpg" alt="">
+       </div>
+        </div>
+    </section>
+
+    <!-- about us 2 -->
+ <section class="brands-section py-5">
+  <div class="container text-center">
+    <h2 class="mb-2">Our Trusted Brands</h2>
+    <p class="text-light mb-4">
+      We partner with reliable LED brands to deliver quality and durability.
+    </p>
+
+    <div class="row justify-content-center align-items-center g-4">
+      <div class="col-6 col-sm-4 col-md-2">
+        <img src="images/brand1.jpg" class="brand-logo" alt="Brand">
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <img src="images/brand2.jpg" class="brand-logo" alt="Brand">
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <img src="images/brand3.jpg" class="brand-logo" alt="Brand">
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <img src="images/brand4.jpg" class="brand-logo" alt="Brand">
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <img src="images/brand5.jpg" class="brand-logo" alt="Brand">
+      </div>
+    </div>
+  </div>
+</section>
+
+     
+     <!-- about us 3 -->
+      <section class="about-split">
+        <div class="about-container align-items-start">
+            <div class="about-left col-lg-6 col-md-12">
+            <h2>Our Mission</h2>
+            <p>
+            Our mission at BrightWorld is to illuminate lives through innovative, energy-efficient, and high-quality LED lighting solutions. We aim to blend modern design with advanced technology to create lighting that enhances comfort, beauty, and functionality in every space.
+            </p>
+
+            <h2 class="mt-5">WHY CHOOSE US?</h2>
+            <ul style="list-style: none;">
+                <li>✅ Premium Quality</li>
+                <li>✅ Energy-efficient and long-lasting</li>
+                <li>✅ Modern and decorative designs</li>
+                <li>✅ Customer-focused service</li>
+                <li>✅ Trusted by homes and businesses</li>
+            </ul>
+        </div>
+
+        <!-- right feedback form -->
+        <section class="feedback-section ">
+        <div class="container">
+
+        <div class="feedback-box">
+        <div class="feedback-header">
+        <h2>Customer Feedback</h2>
+        <p>
+          Your feedback helps us improve our products and services.
+          Please take a moment to share your experience with BrightWorld.
+        </p>
+      </div>
+    <!-- Form -->
+      <form onsubmit="return Validation()">
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label>Name</label>
+            <input type="text" class="form-control" placeholder="Your Name" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Last Name</label>
+            <input type="text" class="form-control" placeholder="Last Name">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label>Phone Number</label>
+            <input type="text" class="form-control" placeholder="Phone Number" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label>Your Email</label>
+            <input type="email" class="form-control" placeholder="Your Email" required>
+          </div>
+        </div>
+
+        <!-- Q1 -->
+
+        <div class="mb-4">
+          <label>2. How satisfied are you with BrightWorld?</label>
+          <div class="radio-group">
+            <label><input type="radio" name="satisfaction"> Very Satisfied</label>
+            <label><input type="radio" name="satisfaction"> Satisfied</label>
+            <label><input type="radio" name="satisfaction"> Neutral</label>
+            <label><input type="radio" name="satisfaction"> Unsatisfied</label>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="mb-4">
+          <textarea class="form-control" rows="3" placeholder="Any suggestions or feedback..."></textarea>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="feedback-btn">
+            Submit Feedback
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+    </div>
+</section>
+
+   <!-- footer -->
+    <div id="footer"></div>
+    <script src="javascript/jquery-3.7.1.js"></script>
+    <script src="javascript/bootstrap.bundle.js"></script>
+    <script>
+  function Validation()
+    {
+        alert("Thank you for your feedback!") ;
+    }
+
+        $(document).ready(function(){
+            $("#header").load("header.html");
+            $("#footer").load("footer.html");
+        })
+    </script>
+</body>
+</html>

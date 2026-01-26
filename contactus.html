@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightWorld</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+    <style>
+        #map{
+            height: 400px;
+            width: 100%;
+            border: 2px solid #000;
+        }
+
+        .text-center p {
+          font-size: large;
+        }
+        /* query box */
+    .query-box {
+      background: #0d0d0d;
+      padding: 35px;
+      border-radius: 20px;
+      color: #fff;
+      box-shadow: 0 0 25px rgba(255,193,7,0.15);
+    }
+
+    .query-box h2 {
+      color: #ffc107;
+    }
+
+    .query-box p {
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    /* inputs */
+    .query-box .form-control {
+      background: #0d0d0d;
+      border: 1px solid #333;
+      color: #fff;
+      border-radius: 10px;
+    }
+
+    .query-box .form-control:focus {
+      border-color: #ffc107;
+      box-shadow: 0 0 8px rgba(255,193,7,0.4);
+    }
+
+    /* Button */
+    .query-btn {
+      background: #ffc107;
+      color: #000;
+      border: none;
+      padding: 10px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .query-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 10px rgba(255,193,7,0.8),
+      0 0 20px rgba(255,193,7,0.5);
+    }
+
+      /* left form */
+    .contact-text {
+    color: #ddd;
+    padding-right: 30px;
+    }
+
+    .contact-title {
+      color: #ffc107;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .contact-desc {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .contact-info {
+      list-style: none;
+      padding: 0;
+      color: #fff;
+    }
+
+    .contact-info li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .contact-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #fff;
+    }
+    </style>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+</head>
+<body>
+    <div class="container-fluid"></div>
+    <div id="header"></div>
+
+        <!-- map -->
+    <div class="container-fluid">
+        
+        <div class="row">
+            <div class="col-lg-12">
+                <div id="map"></div>
+    <script>
+        let map = document.getElementById("map")
+        console.log(map);
+        
+        window.navigator.geolocation.getCurrentPosition(
+            function(position){
+                let latitude = position.coords.latitude
+                let longitude = position.coords.longitude
+
+                console.log("Latitude: ", latitude);
+                console.log("Longitude: ", longitude);
+                var map = L.map('map').setView([latitude, longitude], 13);
+
+                L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(map);
+
+                L.marker([latitude, longitude]).addTo(map)
+                    .openPopup();
+            },
+            function(err){
+                console.log(err)
+            }
+        )
+    </script>
+            </div>
+        </div>
+    </div>
+
+      <section class="contact-section py-5">
+        <div class="container">
+          <div class="row align-items-center gx-5">
+
+            <!-- left text -->
+             <div class="col-lg-5 mb-4 mb-lg-0">
+              <div class="contact-text">
+              <h2 class="contact-title">Let’s Get in Touch</h2>
+
+              <p class="contact-desc">
+                We’d love to hear from you! Whether you have a question about our LED products,
+                need pricing details, or want help choosing the perfect lighting solution,
+                our team is always ready to assist you.
+              </p>
+
+                <ul class="contact-info">
+                  <li>📍 Karachi, Pakistan</li>
+                  <li>📧 support@brightworld.com</li>
+                  <li>📞 +92 300 1234567</li>
+                </ul>
+
+                <p class="contact-note">
+                  Our support team usually responds within 24 hours.
+                </p>
+                </div>
+                </div>
+
+             <!-- right form -->
+            <div class="col-lg-7">
+              <div class="query-box">
+  
+                <h2 class="text-center mb-3">Contact Us</h2>
+                <p class="text-center mb-4">Have a question? Fill out the form below and we'll get back to you soon.
+                </p>
+  
+                <form onsubmit="return Validation()">
+                  <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+  
+                  <div class="mb-3">
+                    <input type="email" class="form-control" placeholder="Your Email" required>
+                  </div>
+  
+                  <div class="mb-3">
+                    <select class="form-control" required>
+                    <option selected disabled>Query Type</option>
+                    <option>Product Inquiry</option>
+                    <option>Pricing</option>
+                    <option>Availability</option>
+                    <option>Technical Support</option>
+                    </select>
+                  </div>
+  
+                  <div class="mb-3">
+                    <textarea class="form-control" rows="4" placeholder="Write your query here..." required></textarea>
+                  </div>
+  
+                  <div class="text-center">
+                    <button type="submit" class="query-btn">Send Query</button>
+                  </div>
+                </form>
+
+              </div>
+            </div>
+            <!-- right form end -->
+
+          </div>
+        </div>
+      </section>
+   
+
+      <!-- footer -->
+    <div id="footer"></div>
+    <script src="javascript/jquery-3.7.1.js"></script>
+    <script src="javascript/bootstrap.bundle.js"></script>
+    <script>
+      function Validation()
+    {
+        alert("Your query has been submitted successfully!") ;
+    }
+
+        $(document).ready(function(){
+            $("#header").load("header.html");
+            $("#footer").load("footer.html");
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightWorld</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<style>
+ .gallery-section {
+    padding: 60px 8%;
+    background: #000;
+ }
+
+ .gallery-title {
+    text-align: center;
+    color: #ffc107;
+    margin-top: 30px;
+    margin-bottom: 40px;
+    font-size: 36px;
+ }
+
+ .gallery-grid {
+    column-count: 3;
+    column-gap: 20px;
+ }
+
+ .gallery-item {
+    position: relative;
+    margin-bottom: 20px;
+    break-inside: avoid;
+    cursor: pointer;
+    border-radius: 14px;
+    overflow: hidden;
+ }
+
+ .gallery-item img {
+    width: 100%;
+    display: block;
+    transition: 0.4s;
+ }
+
+ .gallery-item img:hover {
+    transform: scale(1.08);
+    filter: brightness(70%);
+ }
+
+ .tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #ffc107;
+    color: #000;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+    font-weight: bold;
+ }
+
+ .price {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.8);
+    color: #ffc107;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+ }
+
+ .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+ }
+
+ .lightbox img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 12px;
+ }
+
+ .lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 35px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10000;
+ }
+
+@media (max-width: 900px) {
+    .gallery-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery-grid {
+        column-count: 1;
+    }
+}
+    
+</style>
+
+<body>
+    <div class="container-fluid">
+        <div id="header"></div>
+    </div>
+
+    <!-- gallery -->
+     <section class="gallery-section">
+        <h2 class="gallery-title">Our Lighting Collection</h2>
+    
+     <div class="gallery-grid">
+
+        <!-- item 1 -->
+         <div class="gallery-item best-seller">
+            <img src="images/gallery page/1.jpg" alt="">
+            <span class="tag">Best Seller</span>
+            <span class="price">Rs. 1,500</span>
+         </div>
+
+        <!-- item 2 -->
+         <div class="gallery-item">
+            <img src="images/gallery page/2.jpg" alt="">
+            <span class="price">Rs. 8,900</span>
+         </div>
+
+        <!-- item 3 -->
+         <div class="gallery-item">
+            <img src="images/gallery page/3.jpg" alt="">
+            <span class="price">Rs. 9,500</span>
+         </div>
+
+        <!-- item 4 -->
+         <div class="gallery-item">
+            <img src="images/gallery page/4.jpg" alt="">
+            <span class="price">Rs. 2,900</span>
+         </div>
+
+        <!-- item 5 -->
+         <div class="gallery-item best-seller">
+            <img src="images/gallery page/5.jpg" alt="">
+            <span class="tag">Best Seller</span>
+            <span class="price">Rs. 1,500</span>
+         </div>
+
+        <!-- item 6 -->
+         <div class="gallery-item">
+            <img src="images/gallery page/6.jpg" alt="">
+            <span class="price">Rs. 7,500</span>
+         </div>
+
+        <!-- item 7 -->
+         <div class="gallery-item best-seller">
+            <img src="images/gallery page/7.jpg" alt="">
+            <span class="tag">Best Seller</span>
+            <span class="price">Rs. 6,600</span>
+         </div>
+
+        <!-- item 8 -->
+         <div class="gallery-item best-seller">
+            <img src="images/gallery page/8.jpg" alt="">
+            <span class="tag">Best Seller</span>
+            <span class="price">Rs. 18,500</span>
+         </div> 
+
+        <!-- item 9 -->
+         <div class="gallery-item">
+            <img src="images/gallery page/9.jpg" alt="">
+            <span class="price">Rs. 3,500</span>
+         </div>
+
+        <!-- item 10 -->
+         <div class="gallery-item">
+            <img src="images/gallery page/10.jpg" alt="">
+            <span class="price">Rs. 2,500</span>
+         </div>
+
+        <!-- item 11 -->
+         <div class="gallery-item">
+            <img src="images/gallery page/11.jpg" alt="">
+            <span class="price">Rs. 2,500</span>
+         </div>
+
+        <!-- item 12 -->
+         <div class="gallery-item best-seller">
+            <img src="images/gallery page/12.jpg" alt="">
+            <span class="tag">Best Seller</span>
+            <span class="price">Rs. 2,500</span>
+         </div>
+
+        <!-- item 13 -->
+         <div class="gallery-item best-seller">
+            <img src="images/gallery page/13.jpg" alt="">
+            <span class="tag">Best Seller</span>
+            <span class="price">Rs. 2,500</span>
+         </div>
+
+        <!-- item 14 -->
+         <div class="gallery-item">
+            <img src="images/gallery page/14.jpg" alt="">
+            <span class="price">Rs. 2,500</span>
+         </div>
+
+        <!-- item 15 -->
+         <div class="gallery-item best-seller">
+            <img src="images/gallery page/15.jpg" alt="">
+            <span class="tag">Best Seller</span>
+            <span class="price">Rs. 2,500</span>
+         </div>
+
+        <!-- item 16 -->
+         <div class="gallery-item best-seller">
+            <img src="images/gallery page/16.jpg" alt="">
+            <span class="tag">Best Seller</span>
+            <span class="price">Rs. 2,500</span>
+         </div>
+
+    <!-- light box -->
+     <div class="lightbox" id="lightbox">
+        <span class="close">&times;</span>
+        <img id="lightbox-img">
+     </div>
+    
+    </div>
+     </section>
+    
+    <script>
+        var images = document.querySelectorAll(".gallery-item img");
+        var lightbox = document.getElementById("lightbox");
+        var lightboximg = document.getElementById("lightbox-img");
+        var closebtn = document.querySelector(".close");
+        
+        images.forEach(image => {
+            image.addEventListener("click", () => {
+                lightbox.style.display = "flex";
+                lightboximg.src = image.src;
+            });
+        });
+        
+        closebtn.addEventListener("click", () => {
+            lightbox.style.display = "none";
+        });
+    </script>
+
+    <!-- footer -->
+     <div id="footer"></div>
+     <script src="javascript/jquery-3.7.1.js"></script>
+     <script src="javascript/bootstrap.bundle.js"></script>
+     <script>
+        $(document).ready(function(){
+            $("#header").load("header.html");
+            $("#footer").load("footer.html");
+        });
+     </script>
+</body>
+</html>

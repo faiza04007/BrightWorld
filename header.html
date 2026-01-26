@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightWorld</title>
+</head>
+<link rel="stylesheet" href="css/bootstrap.css">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+  .logo-img {
+  width: 120px;     
+  height: auto;  
+  max-height: 50px;   
+  object-fit: contain;
+  transition: all 0.4s ease;
+}
+
+  .logo-img:hover {
+    filter: drop-shadow(0 0 8px rgba(255,193,7,0.6));
+    transform: scale(1.03);
+    }
+
+@media (max-width: 768px) {
+  .logo-img {
+    width: 90px;
+  }
+}
+
+.navbar {
+  height: 60px;
+}
+
+  .custom-navbar {
+  background: rgba(15, 15, 15, 0.35) !important;
+  backdrop-filter: blur(10px) !important;
+  transition: 0.3s ease !important;
+}
+
+.navbar-brand {
+  color: #f5c542 !important;
+}
+
+.nav-link {
+  color: #ffffff !important;
+}
+
+.nav-link:hover {
+  color: #f5c542 !important;
+}
+
+.dropdown-menu {
+  border-radius: 10px;
+  padding: 10px 0;
+  border: 1px solid rgba(255, 193, 7, 0.3) !important;
+}
+
+.dropdown-item {
+  color: #000 !important;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: rgba(255, 193, 7, 0.15) !important;
+  color: #ffc107 !important;
+  transform: translateX(5px);
+}
+
+.navbar .dropdown-toggle::after {
+  border-top-color: #ffc107 !important;
+}
+
+.search-input {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(245, 197, 66, 0.4) !important;
+  color: #fff !important;
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.search-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-input::placeholder {
+  color: #bfbfbf;
+}
+
+.search-input:hover,
+.search-input:focus {
+  background: rgba(15, 15, 15, 0.6);
+  border-color: #f5c542 !important;
+  box-shadow: 0 0 10px rgba(245, 197, 66, 0.6) !important;
+  color: #fff !important;
+}
+
+.btn-search {
+  background: grey !important;
+  border: 1px solid #f5c542;
+  color: #f5c542 !important;
+}
+
+.btn-search-outline 
+{
+  border: 1px solid #f5c542 !important;
+}
+
+.btn-search:hover,
+.btn-search:focus
+ {
+  background: #f5c542 !important;
+  color: #000 !important;
+}
+
+@media (max-width: 576px) {
+  .search-bar {
+    max-width: 100%;
+  }
+
+  .navbar .d-flex {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .search-input {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-input {
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 992px) {
+  .search-input {
+    max-width: 400px;
+  }
+}
+</style>
+
+<body>
+  <!-- nav-brand -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark custom-navbar">
+    <div class="container-fluid">
+    <a class="navbar-brand" href="index.html"><img src="images/logo.png" alt="Brightworld Logo" class="logo-img"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <!-- nav-brand-end -->
+
+    <!-- nav-items -->
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+        <div class="d-flex align-items-center">
+    <a class="nav-link" href="categories.html">Categories</a>
+
+    <!-- Dropdown arrow ONLY -->
+          <a class="nav-link dropdown-toggle dropdown-toggle-split" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"></a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="categories.html#ledbulbs">Led Bulbs</a></li>
+            <li><a class="dropdown-item" href="categories.html#decorationlights">Decoration Lights</a></li>
+            <li><a class="dropdown-item" href="categories.html#spotlights">Spot Lights</a></li>
+            <li><a class="dropdown-item" href="categories.html#smartlights">Smart Lights</a></li>
+          </ul>
+        </div>
+      </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="queries.html">Queries</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contactus.html">Contact Us</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <!-- nav-items-end -->
+
+   <!-- search bar -->
+ <div class="search-center">
+      <form class="d-flex ms-auto">
+        <input class="form-control search-input me-2" type="search" placeholder="Search" id="search" onkeyup="filterproducts()">
+        <button class="btn btn-search btn-search-outline" type="submit">Search</button>
+      </form>
+    </div>
+  <!-- search bar end -->
+</nav>
+    <script src="javascript/jquery-3.7.1.js"></script>
+    <script src="javascript/bootstrap.bundle.js"></script>
+
+      <script>
+  $(document).ready(function(){
+    $("#search").on("keyup",function(){
+      var value = $(this).val().toLowerCase();
+      $("#myrow .col-lg-4").filter(function(){
+        $(this).toggle($(this).text().toLowerCase().indexOf(value)>-1)
+      });
+    });
+});
+
+
+</script>
+</body>
+</html>

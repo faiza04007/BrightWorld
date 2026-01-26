@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightWorld</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+
+    /* hero section */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    overflow: hidden;
+    display: flex;
+  }
+  .hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 768px)
+{
+  .hero {
+    height: 40vh;
+  }
+}
+@media (max-width: 576px)
+{
+  .hero {
+    height: 35vh;
+  }
+}
+
+  .category-section, .h1 {
+    color: #ffc107 !important;
+    margin-top: 20px !important;
+    font-size: larger;
+  }
+</style>
+
+<body>
+<div class="container-fluid"></div>
+<div id="header"></div>
+<!-- hero section -->
+
+
+
+<div class="container-fluid">
+    <div class="row mt-5">
+
+<!-- category 1 -->
+ <h1 class="text-warning text-center mt-5 mb-4">LED Bulbs</h1>
+    <div class="row" id="ledbulbs"></div>
+
+<!-- Category 2 -->
+<h1 class="text-warning text-center mt-5 mb-4">Decoration Lights</h1>
+    <div class="row" id="decorationlights"></div>
+
+<!-- Category 3 -->
+<h1 class="text-warning text-center mt-5 mb-4">Spot Lights</h1>
+    <div class="row" id="spotlights"></div>
+
+<!-- Category 4 -->
+<h1 class="text-warning text-center mt-5 mb-4">Smart Lights</h1>
+    <div class="row" id="smartlights"></div>
+
+</div>
+<!-- footer -->
+ <div id="footer"></div>
+<script src="javascript/jquery-3.7.1.js"></script>
+<script src="javascript/products.js"></script>
+<script src="javascript/bootstrap.bundle.js"></script>
+
+<script>
+    $(document).ready(function(){
+        $('#header').load("header.html");
+        $('#footer').load("footer.html");
+    });
+
+// category 1 LED bulbs
+     var myrow = document.getElementById("ledbulbs");
+        for(var i = 0 ; i<ledbulbs.length ;i++)
+        {
+            var ledbulb = "ledbulb" + i ;
+             myrow.innerHTML += `
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4 d-flex">
+            <div class="card product-card w-100" id="product-card">
+            <img src="${ledbulbs[i].images}" class="card-img-top">
+            <span class="tag">${ledbulbs[i].tag}</span>
+            <div class="card-body">
+                <h5 class="card-title mb-3">${ledbulbs[i].title}</h5>
+                 <div class="rating mb-3">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                  <span class="rating-text">${ledbulbs[i].rating}</span>
+                </div>
+                <p class="price">${ledbulbs[i].price}</p>
+                <a href="#ledbulb" class="btn card-btn btn-warning" data-bs-toggle="modal" data-bs-target="#${ledbulb}">Shop Now</a>
+            </div>
+            </div>
+            </div>
+
+            <div class="modal" id="${ledbulb}" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-3 theme-modal">
+      <div class="modal-body">
+
+      <div class="row g-0">
+
+         <div class="col-md-5">
+          <img src="${ledbulbs[i].images}" class="modal-img">
+         </div>
+
+         <div class="col-md-7 p-4">
+          <h2 class="text-warning">${ledbulbs[i].title}</h2>
+          <p class="card-text mt-3">
+          <div class="rating">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-half"></i>
+            <span class="rating-text">${ledbulbs[i].rating}</span>
+          </div>
+        </p>
+        <p class="price mt-3 fw-bold">${ledbulbs[i].price}</p>
+        <a href="" class="btn card-btn buynow-btn btn-warning">Buy now</a>
+        <p class="mt-4">${ledbulbs[i].description}</p>
+        </div>
+       </div>
+      </div>
+      <div class="modal-footer">
+        <a href="${ledbulbs[i].File}" download class="btn card-btn btn-warning">Download Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+     `     
+}
+// category 2 decorationlights
+     var myrow = document.getElementById("decorationlights");
+        for(var i = 0 ; i<decorationlights.length ;i++)
+        {
+            var decorationlight = "decorationlight" + i ;
+             myrow.innerHTML += `
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4 d-flex">
+            <div class="card product-card w-100" id="product-card">
+            <img src="${decorationlights[i].images}" class="card-img-top">
+            <span class="tag">${decorationlights[i].tag}</span>
+            <div class="card-body">
+                <h5 class="card-title mb-3">${decorationlights[i].title}</h5>
+                 <div class="rating mb-3">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                  <span class="rating-text">${decorationlights[i].rating}</span>
+                </div>
+                <p class="price">${decorationlights[i].price}</p>
+                <a href="#decorationlight" class="btn card-btn btn-warning" data-bs-toggle="modal" data-bs-target="#${decorationlight}">Shop Now</a>
+            </div>
+            </div>
+            </div>
+
+            <div class="modal" id="${decorationlight}" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-3 theme-modal">
+      <div class="modal-body">
+
+      <div class="row g-0">
+
+         <div class="col-md-5">
+          <img src="${decorationlights[i].images}" class="modal-img">
+         </div>
+
+         <div class="col-md-7 p-4">
+          <h2 class="text-warning">${decorationlights[i].title}</h2>
+          <p class="card-text mt-3">
+          <div class="rating">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-half"></i>
+            <span class="rating-text">${decorationlights[i].rating}</span>
+          </div>
+        </p>
+        <p class="price mt-3 fw-bold">${decorationlights[i].price}</p>
+        <a href="" class="btn card-btn buynow-btn btn-warning">Buy now</a>
+        <p class="mt-4">${decorationlights[i].description}</p>
+        </div>
+       </div>
+      </div>
+      <div class="modal-footer">
+        <a href="${decorationlights[i].File}" download class="btn card-btn btn-warning">Download Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+     `     
+}
+
+ // category 3 spotlights
+     var myrow = document.getElementById("spotlights");
+        for(var i = 0 ; i<spotlights.length ;i++)
+        {
+            var spotlight = "spotlight" + i ;
+             myrow.innerHTML += `
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4 d-flex">
+            <div class="card product-card w-100" id="product-card">
+            <img src="${spotlights[i].images}" class="card-img-top">
+            <span class="tag">${spotlights[i].tag}</span>
+            <div class="card-body">
+                <h5 class="card-title mb-3">${spotlights[i].title}</h5>
+                 <div class="rating mb-3">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                  <span class="rating-text">${spotlights[i].rating}</span>
+                </div>
+                <p class="price">${spotlights[i].price}</p>
+                <a href="#spotlight" class="btn card-btn btn-warning" data-bs-toggle="modal" data-bs-target="#${spotlight}">Shop Now</a>
+            </div>
+            </div>
+            </div>
+
+            <div class="modal" id="${spotlight}" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-3 theme-modal">
+      <div class="modal-body">
+
+      <div class="row g-0">
+
+         <div class="col-md-5">
+          <img src="${spotlights[i].images}" class="modal-img">
+         </div>
+
+         <div class="col-md-7 p-4">
+          <h2 class="text-warning">${spotlights[i].title}</h2>
+          <p class="card-text mt-3">
+          <div class="rating">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-half"></i>
+            <span class="rating-text">${spotlights[i].rating}</span>
+          </div>
+        </p>
+        <p class="price mt-3 fw-bold">${spotlights[i].price}</p>
+        <a href="" class="btn card-btn buynow-btn btn-warning">Buy now</a>
+        <p class="mt-4">${spotlights[i].description}</p>
+        </div>
+       </div>
+      </div>
+      <div class="modal-footer">
+        <a href="${spotlights[i].File}" download class="btn card-btn btn-warning">Download Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+     `     
+}
+    // category 4 smarts light
+     var myrow = document.getElementById("smartlights");
+        for(var i = 0 ; i<smartlights.length ;i++)
+        {
+            var smartlight = "smartlight" + i ;
+             myrow.innerHTML += `
+            <div class="col-12 col-sm-6 col-md-4 col-lg-4 mb-4 d-flex">
+            <div class="card product-card w-100" id="product-card">
+            <img src="${smartlights[i].images}" class="card-img-top">
+            <span class="tag">${smartlights[i].tag}</span>
+            <div class="card-body">
+                <h5 class="card-title mb-3">${smartlights[i].title}</h5>
+                 <div class="rating mb-3">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                  <span class="rating-text">${smartlights[i].rating}</span>
+                </div>
+                <p class="price">${smartlights[i].price}</p>
+                <a href="#smartlight" class="btn card-btn btn-warning" data-bs-toggle="modal" data-bs-target="#${smartlight}">Shop Now</a>
+            </div>
+            </div>
+            </div>
+
+            <div class="modal" id="${smartlight}" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-3 theme-modal">
+      <div class="modal-body">
+
+      <div class="row g-0">
+
+         <div class="col-md-5">
+          <img src="${smartlights[i].images}" class="modal-img">
+         </div>
+
+         <div class="col-md-7 p-4">
+          <h2 class="text-warning">${smartlights[i].title}</h2>
+          <p class="card-text mt-3">
+          <div class="rating">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-half"></i>
+            <span class="rating-text">${smartlights[i].rating}</span>
+          </div>
+        </p>
+        <p class="price mt-3 fw-bold">${smartlights[i].price}</p>
+        <a href="" class="btn card-btn buynow-btn btn-warning">Buy now</a>
+        <p class="mt-4">${smartlights[i].description}</p>
+        </div>
+       </div>
+      </div>
+      <div class="modal-footer">
+        <a href="${smartlights[i].File}" download class="btn card-btn btn-warning">Download Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+     `     
+}
+
+document.querySelectorAll(".buynow-btn").forEach(btn => {
+  btn.addEventListener("click", function () {
+    alert("Thank you for your interest! Please contact us to place your order.");
+  });
+});
+
+</script>
+</body>
+</html>
