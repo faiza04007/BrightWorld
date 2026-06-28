@@ -193,33 +193,42 @@
           <a class="nav-link" href="contactus.html">Contact Us</a>
         </li>
       </ul>
+
+      <!-- search bar -->
+      <div class="search-center mt-3 mt-lg-0">
+        <form class="d-flex ms-auto" id="search-form">
+          <input class="form-control search-input me-2" type="search" placeholder="Search products..." id="search">
+          <button class="btn btn-search btn-search-outline" type="submit">Search</button>
+        </form>
+      </div>
+      <!-- search bar end -->
     </div>
   </div>
   <!-- nav-items-end -->
-
-   <!-- search bar -->
- <div class="search-center">
-      <form class="d-flex ms-auto">
-        <input class="form-control search-input me-2" type="search" placeholder="Search" id="search" onkeyup="filterproducts()">
-        <button class="btn btn-search btn-search-outline" type="submit">Search</button>
-      </form>
-    </div>
-  <!-- search bar end -->
 </nav>
     <script src="javascript/jquery-3.7.1.js"></script>
     <script src="javascript/bootstrap.bundle.js"></script>
 
       <script>
   $(document).ready(function(){
+    // Prevent default form submission
+    $("#search-form").on("submit", function(e) {
+      e.preventDefault();
+    });
+
     $("#search").on("keyup",function(){
       var value = $(this).val().toLowerCase();
-      $("#myrow .col-lg-4").filter(function(){
-        $(this).toggle($(this).text().toLowerCase().indexOf(value)>-1)
+      // Look for the product card wrappers globally so it works on index and categories page
+      $(".product-card").parent().each(function(){
+        var textMatch = $(this).text().toLowerCase().indexOf(value) > -1;
+        if(textMatch) {
+            $(this).removeClass("d-none").addClass("d-flex");
+        } else {
+            $(this).removeClass("d-flex").addClass("d-none");
+        }
       });
     });
 });
-
-
 </script>
 </body>
 </html>
